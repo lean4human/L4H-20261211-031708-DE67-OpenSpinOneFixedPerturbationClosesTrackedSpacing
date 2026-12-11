@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-031708-DE67-OpenSpinOneFixedPerturbationClosesTrackedSpacing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $L\\ge 2$, let $\\mathcal H_L=(\\mathbb C^3)^{\\otimes L}$. For $j=0,1$, let $P^{(j)}_{x,x+1}$ be the orthogonal projector onto the total-spin-$j$ subspace on sites $x,x+1$, acting as the identity on all other sites. Define the open-chain Hamiltonian\n$$\nH_1(\\varepsilon,L)=\\sum_{x=1}^{L-1}\\bigl(P^{(0)}_{x,x+1}-\\varepsilon P^{(1)}_{x,x+1}\\bigr).\n$$\nWrite $D_L=\\dim_{\\mathbb C}\\ker H_1(0,L)$ for the ground-state degeneracy at zero perturbation. Write $\\lambda_1(\\varepsilon,L)\\le\\cdots\\le\\lambda_{3^L}(\\varepsilon,L)$ for the eigenvalues in nondecreasing order, counted with multiplicity.\n\nThe conjecture is that for every fixed real $\\varepsilon$ with $0<|\\varepsilon|<1$,\n$$\n\\lim_{L\\to\\infty}\\bigl(\\lambda_{D_L+1}(\\varepsilon,L)-\\lambda_{D_L}(\\varepsilon,L)\\bigr)=0.\n$$",
+          "title": "Tracked level spacing at fixed perturbation in the open spin-one chain",
+          "value": "This asks whether the spacing at the ordered position of the unperturbed gap survives as the open chain grows at any fixed nonzero perturbation on either side of the singlet point."
+        },
+        "zh": {
+          "statement": "对每个整数 $L\\ge 2$，令 $\\mathcal H_L=(\\mathbb C^3)^{\\otimes L}$。对 $j=0,1$，令 $P^{(j)}_{x,x+1}$ 为站点 $x,x+1$ 的总自旋 $j$ 子空间上的正交投影，在其余站点上作用为恒等。定义开边界链的哈密顿量\n$$\nH_1(\\varepsilon,L)=\\sum_{x=1}^{L-1}\\bigl(P^{(0)}_{x,x+1}-\\varepsilon P^{(1)}_{x,x+1}\\bigr).\n$$\n记 $D_L=\\dim_{\\mathbb C}\\ker H_1(0,L)$ 为零扰动时的基态简并度。将特征值按非降序排列并计入重数，记为 $\\lambda_1(\\varepsilon,L)\\le\\cdots\\le\\lambda_{3^L}(\\varepsilon,L)$。\n\n猜想对每个满足 $0<|\\varepsilon|<1$ 的固定实数 $\\varepsilon$，都有\n$$\n\\lim_{L\\to\\infty}\\bigl(\\lambda_{D_L+1}(\\varepsilon,L)-\\lambda_{D_L}(\\varepsilon,L)\\bigr)=0.\n$$",
+          "title": "开边界自旋一链在固定扰动下的能级间距闭合",
+          "value": "这个命题检验单态点两侧的固定非零扰动在链长增大时，是否会使零扰动能隙所对应的两个有序能级之间的间距闭合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robert Ferydouni",
+          "Bruno Nachtergaele"
+        ],
+        "locator": "Section 6.2.1, pages 32–33, Equation (6.9) and the paragraph immediately preceding Equation (6.10).",
+        "path": "README.md",
+        "prior_credit": "Ferydouni and Nachtergaele state the fixed-perturbation expectation for the tracked spacing. They introduce the spacing and discuss it using finite-chain spectra.",
+        "revision": "210a28cc51c4302fdcdc4832e3e30757f5cc0313",
+        "sha256": "69bf6912a6000f35b53d5a828514478411b74fcceb4fd9da2d3b274460f61208"
+      },
+      "state": "preparing",
+      "target_digest": "6d4accb5520531c24f9d8aab91b776df94bb97d3280bf15c3233c0266a7b851a"
+    }
+  }
 }
