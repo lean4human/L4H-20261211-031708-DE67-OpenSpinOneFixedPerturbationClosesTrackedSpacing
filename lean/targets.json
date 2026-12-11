@@ -24,6 +24,30 @@
           "value": "这个命题检验单态点两侧的固定非零扰动在链长增大时，是否会使零扰动能隙所对应的两个有序能级之间的间距闭合。"
         }
       },
+      "review": {
+        "boundary_cases": "The open chain at length two has one bond. Zero and the two perturbation endpoints of magnitude one are excluded. Initial lengths below two cannot affect the length limit.",
+        "correspondence": {
+          "conclusion": "The higher-ranked eigenvalue minus the lower-ranked eigenvalue tends to zero as the chain length grows, for each separately fixed permitted parameter.",
+          "correspondence": "The bond range and perturbation sign match the paper. The characteristic polynomial and monotonicity fix the complete spectrum including multiplicities. The Lean indices shift the two manuscript ranks down by one.",
+          "definitions": "The model has three complex basis states per site, with local spin-zero and spin-one orthogonal projectors and identity action off each bond. The unperturbed kernel dimension and the full ordered spectrum determine the two adjacent ranks.",
+          "hypotheses": "Use open boundaries and integer length at least two. Fix any real perturbation of either sign with absolute value strictly between zero and one.",
+          "reviewer": "site-review-16hXcZ8I1fX7HvuXkguRomcfcSbwOQB_6QtUcfARfv4",
+          "scope": "The review covers the open-boundary spin-one conjecture stated before equation 6.10. The finite-length figures and the derivative conjecture following equation 6.10 have their own distinct scope.",
+          "source_statement": "In section 6.2.1 on pages 32 and 33, equation 6.9 defines the perturbed spin-one Hamiltonian. The paragraph before equation 6.10 says the tracked spacing is expected to vanish in the length limit at each fixed nonzero perturbation."
+        },
+        "dependencies": "The source uses equations 2.1 through 2.6, the projection form in equation 6.4, and equation 6.9. Theorem 2.6 corroborates the degeneracy convention. The Lean target imports Mathlib.",
+        "domains": "Admissible lengths are the natural numbers starting at two. The matrix acts on the complex tensor-product space. The perturbation and the ordered eigenvalues are real.",
+        "evidence": {
+          "audit_sha256": "6f242be98a175ce1f805a729d8851ada60ab39bdf1dbf5df87df03728577b53e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a0ece068a0744acac7210d485015a936d125818e5cf843e143c11d059bfd2b6a"
+        },
+        "nonvacuity": "Unperturbed positivity and the polarized product vector give a proper nonzero kernel at every admissible length. Hermiticity gives a real spectrum with the required multiplicities and ensures that the family constraints have witnesses.",
+        "preparer": "site-publication-210a28cc51c4302fdcdc4832e3e30757f5cc0313",
+        "reviewer": "site-review-16hXcZ8I1fX7HvuXkguRomcfcSbwOQB_6QtUcfARfv4",
+        "source_sha256": "69bf6912a6000f35b53d5a828514478411b74fcceb4fd9da2d3b274460f61208",
+        "target_digest": "6d4accb5520531c24f9d8aab91b776df94bb97d3280bf15c3233c0266a7b851a"
+      },
       "source": {
         "authors": [
           "Robert Ferydouni",
@@ -35,7 +59,7 @@
         "revision": "210a28cc51c4302fdcdc4832e3e30757f5cc0313",
         "sha256": "69bf6912a6000f35b53d5a828514478411b74fcceb4fd9da2d3b274460f61208"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6d4accb5520531c24f9d8aab91b776df94bb97d3280bf15c3233c0266a7b851a"
     }
   }
