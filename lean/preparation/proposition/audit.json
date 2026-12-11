@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the minimum length of two sites there are no untouched slots, so the matching condition leaves exactly the two-site operator.",
+      "clause": "spin-space-and-projectors",
+      "conclusion": "The matrix coefficients encode the same spin-zero and spin-one orthogonal projections as the frozen manuscript. The outer product for spin zero divides by the singlet squared norm of three.",
+      "definitions": "The three site labels encode magnetic numbers minus one, zero and one. The spin-zero amplitude has real coefficients one, minus one and one on opposite magnetic numbers. Spin one is the antisymmetric summand of two spin-one factors, with projection equal to half the identity minus half the exchange.",
+      "dependencies": "The original paper defines the space and the singlet in equations 2.1 through 2.3 and defines the total-spin projections in equation 6.4. The open-chain slope file independently identifies the spin-one projection with the antisymmetrizer.",
+      "hypotheses": "The chain uses the irreducible complex spin-one space at every site. The orthonormal product basis gives the identity on untouched tensor factors by requiring matching labels.",
+      "nonvacuity": "There are three allowed basis states at each site. The singlet has three nonzero coefficients, and exchanging the two sites gives a nonzero antisymmetric subspace.",
+      "quantifiers": "For each admissible integer length, the basis words range over all single-site spin states at each site. The local projection uses the two endpoints of each bond.",
+      "scope_and_credit": "Ferydouni and Nachtergaele supply the spin-chain setup and local terms. The finite matrix presentation is a coordinate encoding for Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length two gives one bond. The natural-number subtraction in the bond count gives an empty sum at lengths zero and one, which are outside the manuscript domain.",
+      "clause": "open-hamiltonian",
+      "conclusion": "Under the shift from one-based to zero-based site labels the entries reproduce equation 6.9 with the open bond convention of equation 2.5.",
+      "definitions": "The bond index has length one less than the chain length. Its two site indices are consecutive, and the summand subtracts the perturbation times the spin-one projection from the singlet projection.",
+      "dependencies": "Equations 2.5 and 2.6 distinguish open and periodic bonds. Equation 6.9 fixes the relative coefficient and Figure 3 uses that interaction with open boundaries.",
+      "hypotheses": "Open boundaries use the bonds from the first site pair through the last site pair with no wraparound. Each local term acts as the identity on all other sites.",
+      "nonvacuity": "The length condition ensures at least one bond. At zero perturbation each bond is a nonzero orthogonal projection and the whole sum is positive semidefinite.",
+      "quantifiers": "The matrix is defined for each chain length and real perturbation. At every admissible length the sum includes exactly the neighboring pairs once each.",
+      "scope_and_credit": "The interaction and the sign of the perturbing projection are from Ferydouni and Nachtergaele. The question reviewed here concerns the open chain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length two, a single rank-one projection on the nine-dimensional pair space gives an eight-dimensional kernel, so the tracked ranks are eight and nine.",
+      "clause": "unperturbed-degeneracy",
+      "conclusion": "The kernel is exactly the zero-energy ground space. Its dimension is positive and strictly below the dimension of the chain space, as required to access both ranks.",
+      "definitions": "The dimension is the complex dimension of the kernel of the zero-parameter Hamiltonian. The associated linear map is obtained from the frozen matrix in its product basis.",
+      "dependencies": "The discussion following equation 2.6 identifies the zero ground energy. Theorem 2.6 uses the trace of the kernel projection as the degeneracy and gives an equivalent value.",
+      "hypotheses": "At zero perturbation the Hamiltonian is a sum of orthogonal singlet projections. The fully polarized product state lies in the kernel and has energy zero.",
+      "nonvacuity": "The polarized vector makes the kernel nontrivial. At least one nonzero positive summand makes the full positive semidefinite operator nonzero, so the kernel is proper.",
+      "quantifiers": "For every integer length at least two, one dimension is used for every perturbation, and the matrix in its definition is evaluated at zero.",
+      "scope_and_credit": "The rank choice uses the unperturbed degeneracy in Ferydouni and Nachtergaele. Its recurrence is background and the tracked rank is kept fixed when perturbing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal adjacent eigenvalues are allowed and give spacing zero. At length two the list has nine entries. The factorization requirement starts at length two.",
+      "clause": "ordered-spectrum-with-multiplicity",
+      "conclusion": "The ordered entries are precisely the full eigenvalue list counted with multiplicity, which determines the real list uniquely at each admissible length.",
+      "definitions": "A monotone sequence gives nondecreasing order. The characteristic polynomial is the product of one monic linear factor for each real entry, so repeated roots occur with their algebraic multiplicities.",
+      "dependencies": "Equation 2.1 gives the chain dimension. Figure 3 and the paragraph preceding equation 6.10 fix the ranked levels, while the spectral theorem justifies the characteristic-polynomial encoding.",
+      "hypotheses": "The local projections are Hermitian and the perturbing scalar is real. Every fixed-length perturbed matrix is therefore Hermitian.",
+      "nonvacuity": "The finite-dimensional spectral theorem provides the real eigenvalues of each matrix, and sorting them gives an actual witness for every admissible length.",
+      "quantifiers": "For every fixed admissible parameter, the family provides an ordered real spectrum for each length at least two. There is one entry for each index of the full chain basis.",
+      "scope_and_credit": "The ranked spectrum is the one used by Ferydouni and Nachtergaele. The characteristic polynomial exposes the multiplicity semantics in the Lean statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and the two endpoints of magnitude one are excluded. Both signs occur within the allowed range.",
+      "clause": "fixed-real-parameter",
+      "conclusion": "The proposition requires the same limit statement at every permitted parameter separately. The family of spectra may depend on the parameter.",
+      "definitions": "The absolute-value conditions are equivalent to the union of the open interval from minus one to zero and the open interval from zero to one.",
+      "dependencies": "Equation 6.9 gives the strict absolute-value bound, and the sentence just before equation 6.10 explicitly fixes a nonzero perturbation before taking the length limit.",
+      "hypotheses": "The parameter is nonzero and has magnitude less than one. It is a single fixed real number as the natural-number length tends to infinity.",
+      "nonvacuity": "One half and minus one half are permitted parameters. The sequence of chain lengths at least two is cofinal among the natural numbers.",
+      "quantifiers": "The perturbation is universally quantified over real numbers satisfying the two strict inequalities before the family of levels and before the chain-length limit.",
+      "scope_and_credit": "This is the fixed-parameter expectation expressly stated by Ferydouni and Nachtergaele on page 33. Equation 6.10 introduces a separate question about the derivative at fixed length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guarded fallback is unavailable for every length at least two. Its values at the two smaller lengths do not affect convergence along the natural numbers.",
+      "clause": "adjacent-ranks-and-length-limit",
+      "conclusion": "Subtracting the eigenvalue at the lower rank from the one at the higher rank gives the tracked spacing. Its length limit is zero, which is the affirmative conjecture.",
+      "definitions": "The kernel dimension is denoted by D in the Lean expression. In zero-based order, indices D and D minus one are the manuscript ranks D plus one and D.",
+      "dependencies": "The paragraph immediately preceding equation 6.10 defines the tracked spacing and its proposed limit. The length filter and the real neighborhood of zero express ordinary sequence convergence.",
+      "hypotheses": "At each length at least two, the kernel dimension is strictly positive and below the number of listed eigenvalues, so both finite indices are valid.",
+      "nonvacuity": "There are arbitrarily long allowed chains. A proper nonzero unperturbed kernel and a full ordered perturbed spectrum give two defined ranks on every such chain.",
+      "quantifiers": "For each allowed fixed real perturbation the real sequence of tracked differences converges as the natural-number length tends to infinity.",
+      "scope_and_credit": "Ferydouni and Nachtergaele explicitly propose this limit. The proved zero-perturbation gap and the team declaration on one-sided slopes apply to different statements.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a0ece068a0744acac7210d485015a936d125818e5cf843e143c11d059bfd2b6a",
+  "repository": "lean4human/L4H-20261211-031708-DE67-OpenSpinOneFixedPerturbationClosesTrackedSpacing",
+  "reviewer_operation": "site-review-16hXcZ8I1fX7HvuXkguRomcfcSbwOQB_6QtUcfARfv4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript covers each part of the open-boundary assertion in section 6.2.1: the spin-one site space and its local projections, the signed nearest-neighbor interaction, the unperturbed ground-space dimension, the full ranked spectrum with multiplicity, the strictly bounded fixed nonzero perturbation and the zero limit of the two consecutive ranks. The coordinate matrix is Hermitian, so a sorted real spectrum with the stated characteristic polynomial exists and is uniquely determined at each admissible length. Positivity at zero and the polarized vector justify both rank bounds. The natural-number length filter represents the source limit, since the two smaller lengths are irrelevant to it. The affirmative conjecture is stated by Robert Ferydouni and Bruno Nachtergaele before equation 6.10. The immediately following slope question concerns a different order of limits.",
+  "source_digest": "69bf6912a6000f35b53d5a828514478411b74fcceb4fd9da2d3b274460f61208",
+  "target_id": "proposition"
+}

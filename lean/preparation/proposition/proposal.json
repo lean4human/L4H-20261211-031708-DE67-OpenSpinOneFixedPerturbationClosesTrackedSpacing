@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $L\\ge 2$, let $\\mathcal H_L=(\\mathbb C^3)^{\\otimes L}$. For $j=0,1$, let $P^{(j)}_{x,x+1}$ be the orthogonal projector onto the total-spin-$j$ subspace on sites $x,x+1$, acting as the identity on all other sites. Define the open-chain Hamiltonian",
+      "id": "spin-space-and-projectors",
+      "lean_fragment": "    let singletAmplitude (a b : Fin 3) : ℂ :=\n      if a.val + b.val = 2 then (if a.val = 1 then -1 else 1) else 0\n    let hamiltonian (L : ℕ) (ε : ℝ) : Matrix (Fin L → Fin 3) (Fin L → Fin 3) ℂ :=\n      Matrix.of fun u v =>\n        Finset.univ.sum fun i : Fin (L - 1) =>\n          let left : Fin L := ⟨i.val, by omega⟩\n          let right : Fin L := ⟨i.val + 1, by omega⟩\n          if ∀ j : Fin L, j ≠ left → j ≠ right → u j = v j then\n            let singlet :=\n              singletAmplitude (u left) (u right) * singletAmplitude (v left) (v right) / 3\n            let direct : ℂ := if u left = v left ∧ u right = v right then 1 else 0\n            let exchanged : ℂ := if u left = v right ∧ u right = v left then 1 else 0\n            singlet - (ε : ℂ) * ((direct - exchanged) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $L\\ge 2$, let $\\mathcal H_L=(\\mathbb C^3)^{\\otimes L}$. For $j=0,1$, let $P^{(j)}_{x,x+1}$ be the orthogonal projector onto the total-spin-$j$ subspace on sites $x,x+1$, acting as the identity on all other sites. Define the open-chain Hamiltonian\n$$\nH_1(\\varepsilon,L)=\\sum_{x=1}^{L-1}\\bigl(P^{(0)}_{x,x+1}-\\varepsilon P^{(1)}_{x,x+1}\\bigr).\n$$",
+      "id": "open-hamiltonian",
+      "lean_fragment": "    let hamiltonian (L : ℕ) (ε : ℝ) : Matrix (Fin L → Fin 3) (Fin L → Fin 3) ℂ :=\n      Matrix.of fun u v =>\n        Finset.univ.sum fun i : Fin (L - 1) =>\n          let left : Fin L := ⟨i.val, by omega⟩\n          let right : Fin L := ⟨i.val + 1, by omega⟩\n          if ∀ j : Fin L, j ≠ left → j ≠ right → u j = v j then\n            let singlet :=\n              singletAmplitude (u left) (u right) * singletAmplitude (v left) (v right) / 3\n            let direct : ℂ := if u left = v left ∧ u right = v right then 1 else 0\n            let exchanged : ℂ := if u left = v right ∧ u right = v left then 1 else 0\n            singlet - (ε : ℂ) * ((direct - exchanged) / 2)\n          else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $D_L=\\dim_{\\mathbb C}\\ker H_1(0,L)$ for the ground-state degeneracy at zero perturbation. Write $\\lambda_1(\\varepsilon,L)\\le\\cdots\\le\\lambda_{3^L}(\\varepsilon,L)$ for the eigenvalues in nondecreasing order, counted with multiplicity.",
+      "id": "unperturbed-degeneracy",
+      "lean_fragment": "    let groundDimension (L : ℕ) : ℕ :=\n      Module.finrank ℂ (LinearMap.ker (Matrix.toLin' (hamiltonian L 0)))\n    ∀ ε : ℝ, 0 < |ε| → |ε| < 1 →\n      ∃ levels : (L : ℕ) → Fin (3 ^ L) → ℝ,\n        (∀ L : ℕ, 2 ≤ L →\n          (0 < groundDimension L ∧ groundDimension L < 3 ^ L) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $D_L=\\dim_{\\mathbb C}\\ker H_1(0,L)$ for the ground-state degeneracy at zero perturbation. Write $\\lambda_1(\\varepsilon,L)\\le\\cdots\\le\\lambda_{3^L}(\\varepsilon,L)$ for the eigenvalues in nondecreasing order, counted with multiplicity.",
+      "id": "ordered-spectrum-with-multiplicity",
+      "lean_fragment": "      ∃ levels : (L : ℕ) → Fin (3 ^ L) → ℝ,\n        (∀ L : ℕ, 2 ≤ L →\n          (0 < groundDimension L ∧ groundDimension L < 3 ^ L) ∧\n          Monotone (levels L) ∧\n          (hamiltonian L ε).charpoly =\n            Finset.univ.prod (fun k : Fin (3 ^ L) =>\n              Polynomial.X - Polynomial.C (↑(levels L k) : ℂ))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that for every fixed real $\\varepsilon$ with $0<|\\varepsilon|<1$,\n$$\n\\lim_{L\\to\\infty}\\bigl(\\lambda_{D_L+1}(\\varepsilon,L)-\\lambda_{D_L}(\\varepsilon,L)\\bigr)=0.\n$$",
+      "id": "fixed-real-parameter",
+      "lean_fragment": "    ∀ ε : ℝ, 0 < |ε| → |ε| < 1 →\n      ∃ levels : (L : ℕ) → Fin (3 ^ L) → ℝ,\n        (∀ L : ℕ, 2 ≤ L →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that for every fixed real $\\varepsilon$ with $0<|\\varepsilon|<1$,\n$$\n\\lim_{L\\to\\infty}\\bigl(\\lambda_{D_L+1}(\\varepsilon,L)-\\lambda_{D_L}(\\varepsilon,L)\\bigr)=0.\n$$",
+      "id": "adjacent-ranks-and-length-limit",
+      "lean_fragment": "        Filter.Tendsto\n          (fun L : ℕ =>\n            let D := groundDimension L\n            if h : 0 < D ∧ D < 3 ^ L then\n              levels L ⟨D, h.2⟩ - levels L ⟨D - 1, lt_of_le_of_lt (Nat.sub_le D 1) h.2⟩\n            else 0)\n          Filter.atTop (nhds (0 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-210a28cc51c4302fdcdc4832e3e30757f5cc0313",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses the open-chain interaction as a finite matrix and gives a complete account of the ordered spectrum with multiplicities. It fixes the ranks using the unperturbed ground-space dimension before stating the length limit.",
+      "credit": "Robert Ferydouni and Bruno Nachtergaele proposed the fixed-perturbation limit in their paper On the Spectrum of Some Temperley–Lieb Spin Chains. Their open-chain spectra provide finite-length evidence for the expectation.",
+      "motivation": "At the singlet point the open chain has a positive gap above a highly degenerate ground space. The question asks whether the spacing at those same two ranks survives as the chain grows under a fixed nonzero perturbation of either sign.",
+      "statement": "For each integer $L\\ge 2$, let $\\mathcal H_L=(\\mathbb C^3)^{\\otimes L}$. For $j=0,1$, let $P^{(j)}_{x,x+1}$ be the orthogonal projector onto the total-spin-$j$ subspace on sites $x,x+1$, acting as the identity on all other sites. Define the open-chain Hamiltonian\n$$\nH_1(\\varepsilon,L)=\\sum_{x=1}^{L-1}\\bigl(P^{(0)}_{x,x+1}-\\varepsilon P^{(1)}_{x,x+1}\\bigr).\n$$\nWrite $D_L=\\dim_{\\mathbb C}\\ker H_1(0,L)$ for the ground-state degeneracy at zero perturbation. Write $\\lambda_1(\\varepsilon,L)\\le\\cdots\\le\\lambda_{3^L}(\\varepsilon,L)$ for the eigenvalues in nondecreasing order, counted with multiplicity.\n\nThe conjecture is that for every fixed real $\\varepsilon$ with $0<|\\varepsilon|<1$,\n$$\n\\lim_{L\\to\\infty}\\bigl(\\lambda_{D_L+1}(\\varepsilon,L)-\\lambda_{D_L}(\\varepsilon,L)\\bigr)=0.\n$$",
+      "title": "Tracked level spacing at fixed perturbation in the open spin-one chain"
+    },
+    "zh": {
+      "contribution": "形式化用有限复矩阵表示开边界链的相互作用，给出按重数排列的完整实谱，并用零扰动基态空间的维数确定两个相邻名次。链长极限中一直沿用取定的同一个扰动参数。",
+      "credit": "Robert Ferydouni 与 Bruno Nachtergaele 在《On the Spectrum of Some Temperley–Lieb Spin Chains》中提出固定非零扰动下的间距极限。作者给出的开边界链谱图提供了有限链长的证据。",
+      "motivation": "在单态点，开边界链高度简并的基态空间上方存在正能隙。原问题追问把正或负的非零扰动取定后，零扰动能隙对应的两个有序名次之间的间距是否随链长增大而趋零。",
+      "statement": "对每个整数 $L\\ge 2$，令 $\\mathcal H_L=(\\mathbb C^3)^{\\otimes L}$。对 $j=0,1$，令 $P^{(j)}_{x,x+1}$ 为站点 $x,x+1$ 的总自旋 $j$ 子空间上的正交投影，在其余站点上作用为恒等。定义开边界链的哈密顿量\n$$\nH_1(\\varepsilon,L)=\\sum_{x=1}^{L-1}\\bigl(P^{(0)}_{x,x+1}-\\varepsilon P^{(1)}_{x,x+1}\\bigr).\n$$\n记 $D_L=\\dim_{\\mathbb C}\\ker H_1(0,L)$ 为零扰动时的基态简并度。将特征值按非降序排列并计入重数，记为 $\\lambda_1(\\varepsilon,L)\\le\\cdots\\le\\lambda_{3^L}(\\varepsilon,L)$。\n\n猜想对每个满足 $0<|\\varepsilon|<1$ 的固定实数 $\\varepsilon$，都有\n$$\n\\lim_{L\\to\\infty}\\bigl(\\lambda_{D_L+1}(\\varepsilon,L)-\\lambda_{D_L}(\\varepsilon,L)\\bigr)=0.\n$$",
+      "title": "开边界自旋一链在固定扰动下的能级间距闭合"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-031708-DE67-OpenSpinOneFixedPerturbationClosesTrackedSpacing",
+  "review_scope": {
+    "boundary_cases": "The open chain at length two has one bond. Zero and the two perturbation endpoints of magnitude one are excluded. Initial lengths below two cannot affect the length limit.",
+    "correspondence": {
+      "conclusion": "The higher-ranked eigenvalue minus the lower-ranked eigenvalue tends to zero as the chain length grows, for each separately fixed permitted parameter.",
+      "correspondence": "The bond range and perturbation sign match the paper. The characteristic polynomial and monotonicity fix the complete spectrum including multiplicities. The Lean indices shift the two manuscript ranks down by one.",
+      "definitions": "The model has three complex basis states per site, with local spin-zero and spin-one orthogonal projectors and identity action off each bond. The unperturbed kernel dimension and the full ordered spectrum determine the two adjacent ranks.",
+      "hypotheses": "Use open boundaries and integer length at least two. Fix any real perturbation of either sign with absolute value strictly between zero and one.",
+      "reviewer": "site-review-16hXcZ8I1fX7HvuXkguRomcfcSbwOQB_6QtUcfARfv4",
+      "scope": "The review covers the open-boundary spin-one conjecture stated before equation 6.10. The finite-length figures and the derivative conjecture following equation 6.10 have their own distinct scope.",
+      "source_statement": "In section 6.2.1 on pages 32 and 33, equation 6.9 defines the perturbed spin-one Hamiltonian. The paragraph before equation 6.10 says the tracked spacing is expected to vanish in the length limit at each fixed nonzero perturbation."
+    },
+    "dependencies": "The source uses equations 2.1 through 2.6, the projection form in equation 6.4, and equation 6.9. Theorem 2.6 corroborates the degeneracy convention. The Lean target imports Mathlib.",
+    "domains": "Admissible lengths are the natural numbers starting at two. The matrix acts on the complex tensor-product space. The perturbation and the ordered eigenvalues are real.",
+    "nonvacuity": "Unperturbed positivity and the polarized product vector give a proper nonzero kernel at every admissible length. Hermiticity gives a real spectrum with the required multiplicities and ensures that the family constraints have witnesses.",
+    "preparer": "site-publication-210a28cc51c4302fdcdc4832e3e30757f5cc0313",
+    "reviewer": "site-review-16hXcZ8I1fX7HvuXkguRomcfcSbwOQB_6QtUcfARfv4",
+    "source_sha256": "69bf6912a6000f35b53d5a828514478411b74fcceb4fd9da2d3b274460f61208",
+    "target_digest": "6d4accb5520531c24f9d8aab91b776df94bb97d3280bf15c3233c0266a7b851a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Ferydouni",
+      "Bruno Nachtergaele"
+    ],
+    "locator": "Section 6.2.1, pages 32–33, Equation (6.9) and the paragraph immediately preceding Equation (6.10).",
+    "path": "README.md",
+    "prior_credit": "Ferydouni and Nachtergaele state the fixed-perturbation expectation for the tracked spacing. They introduce the spacing and discuss it using finite-chain spectra.",
+    "revision": "210a28cc51c4302fdcdc4832e3e30757f5cc0313",
+    "sha256": "69bf6912a6000f35b53d5a828514478411b74fcceb4fd9da2d3b274460f61208"
+  },
+  "source_digest": "69bf6912a6000f35b53d5a828514478411b74fcceb4fd9da2d3b274460f61208",
+  "sources": {
+    "README.md": {
+      "sha256": "69bf6912a6000f35b53d5a828514478411b74fcceb4fd9da2d3b274460f61208"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let singletAmplitude (a b : Fin 3) : ℂ :=\n      if a.val + b.val = 2 then (if a.val = 1 then -1 else 1) else 0\n    let hamiltonian (L : ℕ) (ε : ℝ) : Matrix (Fin L → Fin 3) (Fin L → Fin 3) ℂ :=\n      Matrix.of fun u v =>\n        Finset.univ.sum fun i : Fin (L - 1) =>\n          let left : Fin L := ⟨i.val, by omega⟩\n          let right : Fin L := ⟨i.val + 1, by omega⟩\n          if ∀ j : Fin L, j ≠ left → j ≠ right → u j = v j then\n            let singlet :=\n              singletAmplitude (u left) (u right) * singletAmplitude (v left) (v right) / 3\n            let direct : ℂ := if u left = v left ∧ u right = v right then 1 else 0\n            let exchanged : ℂ := if u left = v right ∧ u right = v left then 1 else 0\n            singlet - (ε : ℂ) * ((direct - exchanged) / 2)\n          else 0\n    let groundDimension (L : ℕ) : ℕ :=\n      Module.finrank ℂ (LinearMap.ker (Matrix.toLin' (hamiltonian L 0)))\n    ∀ ε : ℝ, 0 < |ε| → |ε| < 1 →\n      ∃ levels : (L : ℕ) → Fin (3 ^ L) → ℝ,\n        (∀ L : ℕ, 2 ≤ L →\n          (0 < groundDimension L ∧ groundDimension L < 3 ^ L) ∧\n          Monotone (levels L) ∧\n          (hamiltonian L ε).charpoly =\n            Finset.univ.prod (fun k : Fin (3 ^ L) =>\n              Polynomial.X - Polynomial.C (↑(levels L k) : ℂ))) ∧\n        Filter.Tendsto\n          (fun L : ℕ =>\n            let D := groundDimension L\n            if h : 0 < D ∧ D < 3 ^ L then\n              levels L ⟨D, h.2⟩ - levels L ⟨D - 1, lt_of_le_of_lt (Nat.sub_le D 1) h.2⟩\n            else 0)\n          Filter.atTop (nhds (0 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "6d4accb5520531c24f9d8aab91b776df94bb97d3280bf15c3233c0266a7b851a"
+  },
+  "target_id": "proposition"
+}
